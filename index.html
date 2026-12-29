@@ -1,0 +1,975 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080807">
+<title>SHRAX ACADEMY | Learn Beyond Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#080807;
+ --panel:#11110e;
+ --panel2:#19170f;
+ --gold:#d4a743;
+ --gold2:#ffe6a0;
+ --gold3:#806020;
+ --white:#f8f5ec;
+ --muted:#aaa18f;
+ --line:rgba(212,167,67,.22);
+ --green:#53d6a0;
+ --red:#ff6677;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.hidden{display:none!important}
+.gold{
+ background:linear-gradient(110deg,#a87922,#ffe9a2,#c08c2b);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.eyebrow{
+ color:var(--gold2);font-size:10px;font-weight:900;
+ letter-spacing:2.5px;text-transform:uppercase;
+}
+.btn{
+ border:1px solid transparent;border-radius:5px;
+ background:linear-gradient(110deg,#a87922,#ffe5a0,#bd8a2b);
+ color:#090806;padding:14px 20px;font-weight:900;
+ font-size:11px;transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #d4a74345}
+.btn-outline{background:transparent;color:var(--gold2);border-color:var(--gold3)}
+.btn-small{padding:9px 13px}
+.btn-red{background:#68242a;color:white}
+.navbar{
+ height:76px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:20px;position:sticky;top:0;z-index:1000;
+ background:#080807ed;backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:1px}
+.brand b{color:var(--gold)}
+.brand-icon{
+ width:39px;height:39px;display:grid;place-items:center;
+ border-radius:9px;background:linear-gradient(135deg,#ffe49a,#9c7020);
+ color:#090807;font-size:24px;font-weight:900;
+ box-shadow:0 0 22px #d4a74340;
+}
+.navbar nav{display:flex;gap:23px;align-items:center}
+.navbar nav button{
+ border:0;background:none;color:var(--muted);
+ font-size:10px;font-weight:800;transition:.2s;
+}
+.navbar nav button:hover{color:var(--gold2)}
+.nav-actions{display:flex;gap:9px}
+.menu-toggle{display:none;background:none;border:0;color:var(--gold2);font-size:25px}
+.hero{
+ min-height:660px;padding:90px 8%;
+ display:grid;grid-template-columns:1.05fr .95fr;
+ align-items:center;gap:40px;position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 80% 45%,#d4a74320,transparent 40%),
+ linear-gradient(115deg,#080807,#15120b);
+}
+.hero:after{
+ content:"";position:absolute;top:-100%;left:-40%;height:300%;width:30%;
+ background:linear-gradient(90deg,transparent,#d4a7430c,transparent);
+ transform:rotate(25deg);animation:lightSweep 9s linear infinite;
+}
+@keyframes lightSweep{to{left:130%}}
+.hero-copy,.hero-visual{position:relative;z-index:2}
+.hero h1{
+ font-size:clamp(44px,6.5vw,80px);
+ line-height:1.02;letter-spacing:-4px;margin:24px 0;
+}
+.hero p{font-size:13px;line-height:2;color:var(--muted);max-width:520px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-meta{margin-top:38px;color:var(--gold);font-size:10px;letter-spacing:2px}
+.hero-visual{min-height:440px;display:grid;place-items:center}
+.hero-photo{
+ position:relative;width:min(100%,470px);height:430px;
+ border-radius:14px;overflow:hidden;border:1px solid #d4a74366;
+ box-shadow:0 30px 100px #000,0 0 45px #d4a74320;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.65) saturate(.8)}
+.hero-photo:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#090806 0%,transparent 65%);
+}
+.hero-photo-text{position:absolute;z-index:2;bottom:25px;left:25px;right:25px}
+.hero-photo-text h2{font-size:29px}
+.hero-photo-text p{font-size:10px;margin-top:8px}
+.floating-label{
+ position:absolute;z-index:3;padding:13px 17px;
+ background:#17140d;border:1px solid var(--line);
+ border-radius:5px;font-size:10px;font-weight:800;color:var(--gold2);
+ box-shadow:0 10px 30px #000;animation:float 4s ease-in-out infinite;
+}
+.floating-label.one{top:35px;right:-12px}
+.floating-label.two{bottom:45px;left:-25px;animation-delay:1s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.stats{
+ padding:32px 8%;display:grid;grid-template-columns:repeat(4,1fr);
+ background:#11100c;border-block:1px solid var(--line);gap:15px;
+}
+.stat{text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:30px;color:var(--gold2)}
+.stat span{font-size:10px;color:var(--muted);display:block;margin-top:6px}
+.section{padding:85px 8%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.section-head h2{font-size:clamp(28px,4vw,44px);letter-spacing:-2px;margin-top:12px}
+.section-head p{color:var(--muted);font-size:11px;margin-top:10px;line-height:1.8}
+.category-grid,.feature-grid,.video-grid,.article-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.card{
+ background:linear-gradient(145deg,#19170f,#0e0e0b);
+ border:1px solid var(--line);border-radius:9px;overflow:hidden;
+ transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:#d4a74380;box-shadow:0 18px 45px #0009}
+.card-image{height:170px;overflow:hidden;position:relative}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .card-image img{transform:scale(1.07)}
+.card-body{padding:21px}
+.card-body h3{font-size:15px;margin:10px 0}
+.card-body p{font-size:11px;line-height:1.8;color:var(--muted)}
+.card-icon{
+ width:43px;height:43px;display:grid;place-items:center;
+ background:#d4a74319;border-radius:8px;color:var(--gold2);font-size:22px;
+}
+.card-link{display:inline-block;margin-top:17px;color:var(--gold2);font-size:10px;font-weight:900}
+.feature-area{background:#10100d;border-block:1px solid var(--line)}
+.feature-grid{grid-template-columns:repeat(3,1fr)}
+.feature{padding:25px}
+.feature-symbol{font-size:28px;color:var(--gold2)}
+.feature h3{font-size:14px;margin:15px 0 8px}
+.feature p{font-size:11px;line-height:1.8;color:var(--muted)}
+.video-card{padding:0}
+.video-frame{position:relative;aspect-ratio:16/9;background:#050505}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-info{padding:18px}
+.video-info h3{font-size:13px;margin-bottom:8px}
+.video-info p{font-size:10px;line-height:1.7;color:var(--muted)}
+.article-image{height:155px;overflow:hidden}
+.article-image img{width:100%;height:100%;object-fit:cover}
+.article-card{padding-bottom:18px}
+.article-card h3{font-size:14px;margin:15px 18px 8px}
+.article-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0 18px}
+.article-card .eyebrow{margin:18px}
+.cta{
+ padding:85px 20px;text-align:center;
+ background:radial-gradient(ellipse at center,#35260d,#100d08 70%);
+ border-block:1px solid var(--line);
+}
+.cta h2{font-size:clamp(30px,5vw,48px);margin:15px 0}
+.cta p{font-size:12px;color:var(--muted);margin:15px 0 25px}
+.footer{padding:45px 8% 25px;text-align:center;background:#050504}
+.footer .brand{justify-content:center}
+.footer p{font-size:10px;color:var(--muted);margin:15px}
+.footer-links{display:flex;justify-content:center;gap:20px;margin:22px;flex-wrap:wrap}
+.footer-links button{background:none;border:0;color:var(--muted);font-size:10px}
+.footer small{font-size:9px;color:#766e5d}
+.page{max-width:1150px;margin:auto;padding:55px 6% 90px}
+.page-heading{margin-bottom:30px}
+.page-heading h1{font-size:clamp(32px,5vw,50px);margin:12px 0}
+.page-heading p{font-size:12px;line-height:1.8;color:var(--muted)}
+.panel{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-bottom:18px}
+.panel h2,.panel h3{margin-bottom:12px}
+.muted{color:var(--muted)}
+.small{font-size:10px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quiz-card{padding:22px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#19170f,#0d0d0b)}
+.quiz-card h3{font-size:16px;margin:13px 0 8px}
+.quiz-card p{font-size:11px;line-height:1.8;color:var(--muted)}
+.tag{display:inline-block;padding:6px 9px;background:#d4a74319;color:var(--gold2);font-size:9px;font-weight:900;border-radius:3px}
+.quiz-meta{display:flex;gap:14px;margin:15px 0;color:var(--muted);font-size:10px}
+.field{
+ width:100%;padding:13px;border:1px solid #53452a;
+ background:#090907;color:white;border-radius:5px;outline:none;
+}
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d4a74318}
+label{display:block;font-size:11px;color:#d9cba9;margin:15px 0 7px}
+textarea.field{min-height:130px;resize:vertical}
+.form{max-width:510px;margin:20px auto;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.form .btn{width:100%;margin-top:20px}
+.form-note{font-size:10px;line-height:1.8;color:var(--muted);margin-top:13px}
+.notice{padding:14px;background:#d4a74310;border:1px solid var(--line);border-radius:6px;color:#e8d9b3;font-size:11px;line-height:1.8;margin:15px 0}
+.option{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:6px;margin:9px 0;background:#0b0b09;cursor:pointer;font-size:12px}
+.option:hover{border-color:var(--gold)}
+.option input{accent-color:var(--gold);width:16px;height:16px}
+.question-box{padding:25px;background:#12110e;border:1px solid var(--line);border-radius:9px;margin:20px 0}
+.question-box h3{font-size:17px;line-height:1.7;margin:18px 0}
+.progress-track{height:6px;background:#332b1a;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#987023,#ffe49a);transition:.3s}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.timer{padding:11px 15px;background:#302613;color:var(--gold2);border-radius:5px;font-weight:900;font-size:13px}
+.timer.warning{background:#4a1e25;color:#ff8b98}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line);font-size:11px}
+th{font-size:9px;color:var(--gold);letter-spacing:1px}
+td{color:#ddd4c0}
+.badge{display:inline-block;padding:5px 9px;background:#d4a74318;color:var(--gold2);font-size:9px;border-radius:20px}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.result-score{font-size:75px;color:var(--gold2);font-weight:900;margin:20px}
+.tip-list{list-style:none;margin-top:15px}
+.tip-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}
+.tip-list li b{color:var(--gold2)}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr 1fr}
+ .category-grid,.video-grid,.article-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .navbar{height:68px;padding:0 5%}
+ .menu-toggle{display:block}
+ .navbar nav{
+  display:none;position:absolute;top:68px;left:0;right:0;
+  background:#11100c;padding:20px;flex-direction:column;align-items:stretch;
+  border-bottom:1px solid var(--line);
+ }
+ .navbar nav.open{display:flex}
+ .navbar nav button{text-align:left;padding:10px}
+ .nav-actions .btn-outline{display:none}
+ .nav-actions .btn{padding:10px;font-size:9px}
+ .hero{grid-template-columns:1fr;padding:65px 6%}
+ .hero h1{font-size:clamp(43px,12vw,65px)}
+ .hero-visual{min-height:360px}
+ .hero-photo{height:340px}
+ .floating-label.one{right:-4px}
+ .floating-label.two{left:-5px}
+ .stats{grid-template-columns:repeat(2,1fr);row-gap:25px}
+ .stat:nth-child(2){border:0}
+ .section{padding:60px 6%}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .category-grid,.feature-grid,.video-grid,.article-grid,.grid-2,.grid-3{grid-template-columns:1fr}
+ .page{padding:40px 5% 70px}
+ .form{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+ <a class="brand" href="#" data-page-link="home">
+  <span class="brand-icon">S</span> SHRAX <b>ACADEMY</b>
+ </a>
+ <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+ <nav id="navLinks">
+  <button data-page-link="home">HOME</button>
+  <button data-page-link="quizzes">QUIZZES</button>
+  <button data-page-link="lessons">LESSONS</button>
+  <button data-page-link="dashboard">DASHBOARD</button>
+  <button data-page-link="leaderboard">LEADERBOARD</button>
+ </nav>
+ <div class="nav-actions">
+  <button class="btn btn-outline" data-page-link="login">LOG IN</button>
+  <button class="btn" data-page-link="register">JOIN NOW ↗</button>
+ </div>
+</header>
+
+<main>
+
+<!-- HOMEPAGE -->
+<section id="page-home" class="page-section">
+
+ <section class="hero">
+  <div class="hero-copy">
+   <span class="eyebrow">✦ WELCOME TO A NEW ERA OF LEARNING</span>
+   <h1>LEARN MORE.<br>ACHIEVE <span class="gold">MORE.</span></h1>
+   <p>
+    Welcome to SHRAX ACADEMY, a learning and examination platform
+    designed to challenge your thinking, build your knowledge and
+    help you discover what you can achieve.
+   </p>
+   <div class="hero-actions">
+    <button class="btn" data-page-link="quizzes">EXPLORE QUIZZES ↗</button>
+    <button class="btn btn-outline" data-page-link="lessons">WATCH LESSONS</button>
+   </div>
+   <div class="hero-meta">✦ LEARN · PRACTISE · COMPETE · GROW</div>
+  </div>
+
+  <div class="hero-visual">
+   <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1100&q=85" alt="Students celebrating academic achievement" onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=80'">
+    <div class="hero-photo-text">
+     <span class="eyebrow">YOUR FUTURE STARTS HERE</span>
+     <h2>THE POWER OF KNOWLEDGE.</h2>
+     <p>Build skills. Discover ideas. Reach new goals.</p>
+    </div>
+   </div>
+   <div class="floating-label one">🏆 ACHIEVE YOUR GOALS</div>
+   <div class="floating-label two">⚡ YOUR LEARNING JOURNEY</div>
+  </div>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><strong>06</strong><span>Learning categories</span></div>
+  <div class="stat"><strong>03</strong><span>Question formats</span></div>
+  <div class="stat"><strong>02</strong><span>Quiz modes</span></div>
+  <div class="stat"><strong>∞</strong><span>Ways to learn</span></div>
+ </section>
+
+ <section class="section">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">EXPLORE YOUR WORLD</span>
+    <h2>DISCOVER YOUR <span class="gold">SUBJECT.</span></h2>
+    <p>Explore different fields and challenge yourself with new ideas.</p>
+   </div>
+   <button class="btn btn-outline" data-page-link="quizzes">ALL QUIZZES ↗</button>
+  </div>
+  <div class="category-grid" id="homeCategories"></div>
+ </section>
+
+ <section class="section feature-area">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">YOUR LEARNING TOOLKIT</span>
+    <h2>BUILT TO HELP YOU <span class="gold">GROW.</span></h2>
+    <p>Learn at your pace, practise your skills and follow your progress.</p>
+   </div>
+  </div>
+  <div class="feature-grid">
+   <article class="card feature"><span class="feature-symbol">◷</span><h3>Timed examinations</h3><p>Practise working within a time limit with our examination-style quizzes.</p></article>
+   <article class="card feature"><span class="feature-symbol">✎</span><h3>Written questions</h3><p>Explain your ideas and demonstrate your understanding in your own words.</p></article>
+   <article class="card feature"><span class="feature-symbol">✓</span><h3>Quiz results</h3><p>See your objective-question scores after completing a quiz.</p></article>
+   <article class="card feature"><span class="feature-symbol">▤</span><h3>Student dashboard</h3><p>Keep track of your quiz attempts and recorded results.</p></article>
+   <article class="card feature"><span class="feature-symbol">🏆</span><h3>Achievements</h3><p>Celebrate your learning milestones and qualifying quiz scores.</p></article>
+   <article class="card feature"><span class="feature-symbol">⚙</span><h3>Admin workspace</h3><p>Explore the planned tools for managing questions and quizzes.</p></article>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">LEARN SOMETHING NEW</span>
+    <h2>FEATURED <span class="gold">VIDEO LESSONS.</span></h2>
+    <p>Watch educational videos and explore interesting subjects.</p>
+   </div>
+   <button class="btn btn-outline" data-page-link="lessons">MORE LESSONS ↗</button>
+  </div>
+  <div class="video-grid">
+   <article class="card video-card">
+    <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/aircAruvnKk" title="Introduction to neural networks" loading="lazy" allowfullscreen></iframe></div>
+    <div class="video-info"><h3>How Neural Networks Work</h3><p>Explore the basic ideas behind artificial intelligence and machine learning.</p></div>
+   </article>
+   <article class="card video-card">
+    <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/8mAITcNt710" title="Computer science introduction" loading="lazy" allowfullscreen></iframe></div>
+    <div class="video-info"><h3>Introduction to Computer Science</h3><p>Discover the fundamentals of computing and programming.</p></div>
+   </article>
+   <article class="card video-card">
+    <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/GoXwIVyNvX0" title="HTML and CSS lesson" loading="lazy" allowfullscreen></iframe></div>
+    <div class="video-info"><h3>HTML and CSS Basics</h3><p>Learn how websites are structured and styled.</p></div>
+   </article>
+  </div>
+  <p class="form-note">Videos are embedded from YouTube. Availability depends on the original video and your connection.</p>
+ </section>
+
+ <section class="section feature-area">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">KNOWLEDGE HUB</span>
+    <h2>EXPLORE <span class="gold">NEW IDEAS.</span></h2>
+    <p>Short learning notes to help you understand the world around you.</p>
+   </div>
+  </div>
+  <div class="article-grid">
+   <article class="card article-card">
+    <div class="article-image"><img loading="lazy" src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=700&q=80" alt="Science laboratory"></div>
+    <span class="eyebrow">SCIENCE</span>
+    <h3>Why is science important?</h3>
+    <p>Science helps us investigate nature, ask questions, test ideas and understand how the world works. It plays a role in medicine, technology and environmental research.</p>
+   </article>
+   <article class="card article-card">
+    <div class="article-image"><img loading="lazy" src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=700&q=80" alt="Mathematics calculations"></div>
+    <span class="eyebrow">MATHEMATICS</span>
+    <h3>Mathematics in everyday life</h3>
+    <p>We use mathematics to measure, compare, plan, calculate costs and solve problems. It develops logical thinking and helps us make sense of patterns.</p>
+   </article>
+   <article class="card article-card">
+    <div class="article-image"><img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Computer technology"></div>
+    <span class="eyebrow">TECHNOLOGY</span>
+    <h3>The world of programming</h3>
+    <p>Programming is the process of giving computers instructions. Developers use languages and tools to create websites, apps, games and many other systems.</p>
+   </article>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="grid-2">
+   <div>
+    <span class="eyebrow">STUDY SMARTER</span>
+    <h2 style="font-size:35px;margin:15px 0">BUILD BETTER <span class="gold">STUDY HABITS.</span></h2>
+    <p class="muted" style="font-size:12px;line-height:2">Good learning is not just about spending time with books. It is also about using effective techniques and reviewing what you have learned.</p>
+    <ul class="tip-list">
+     <li><b>01 — Set a clear goal.</b> Decide what you want to understand before starting.</li>
+     <li><b>02 — Practise regularly.</b> Short, consistent study sessions can help build knowledge.</li>
+     <li><b>03 — Ask questions.</b> Explore ideas that you do not understand yet.</li>
+     <li><b>04 — Review your work.</b> Learn from mistakes and revisit difficult topics.</li>
+     <li><b>05 — Take breaks.</b> Give yourself time to rest between study sessions.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <img loading="lazy" style="height:100%;min-height:320px;width:100%;object-fit:cover" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="Books and study materials">
+   </div>
+  </div>
+ </section>
+
+ <section class="cta">
+  <span class="eyebrow">YOUR NEXT CHALLENGE IS WAITING</span>
+  <h2>MAKE YOUR NEXT MOVE <span class="gold">COUNT.</span></h2>
+  <p>Start exploring quizzes and build your knowledge one question at a time.</p>
+  <button class="btn" data-page-link="register">JOIN SHRAX ACADEMY ↗</button>
+ </section>
+</section>
+
+<!-- QUIZZES -->
+<section id="page-quizzes" class="page-section hidden">
+ <div class="page">
+  <div class="page-heading"><span class="eyebrow">TEST YOUR KNOWLEDGE</span><h1>THE QUIZ <span class="gold">ARENA.</span></h1><p>Choose a subject and take on your next challenge.</p></div>
+  <div class="panel">
+   <label for="categoryFilter">Filter by subject</label>
+   <select class="field" id="categoryFilter">
+    <option value="all">All subjects</option>
+    <option>Science</option><option>Mathematics</option><option>English</option><option>Coding</option><option>History</option><option>General Knowledge</option>
+   </select>
+  </div>
+  <div class="grid-3" id="quizList"></div>
+ </div>
+</section>
+
+<!-- LESSONS -->
+<section id="page-lessons" class="page-section hidden">
+ <div class="page">
+  <div class="page-heading"><span class="eyebrow">LEARNING MEDIA CENTRE</span><h1>VIDEO <span class="gold">LESSONS.</span></h1><p>Explore educational videos across different subjects.</p></div>
+  <div class="notice">Select a video to watch it here. Videos are hosted by YouTube and may require an internet connection.</div>
+  <div class="video-grid">
+   <article class="card video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/aircAruvnKk" title="Neural networks" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h3>Understanding neural networks</h3><p>Explore the ideas behind machine learning.</p></div></article>
+   <article class="card video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/8mAITcNt710" title="Computer science" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h3>Computer science</h3><p>Discover how computers and software work.</p></div></article>
+   <article class="card video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/GoXwIVyNvX0" title="HTML and CSS" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h3>Website development</h3><p>Start learning the foundations of web development.</p></div></article>
+   <article class="card video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/7S_tz1z_5bA" title="SQL tutorial" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h3>Database fundamentals</h3><p>Learn about data and database concepts.</p></div></article>
+   <article class="card video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/kqtD5dpn9C8" title="Python programming" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h3>Python programming</h3><p>Explore a popular programming language.</p></div></article>
+   <article class="card video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/5MgBikgcWnY" title="Learning how to learn" loading="lazy" allowfullscreen></iframe></div><div class="video-info"><h3>Learning how to learn</h3><p>Explore techniques for learning more effectively.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<!-- QUIZ PLAYER -->
+<section id="page-take-quiz" class="page-section hidden">
+ <div class="page">
+  <div class="quiz-top">
+   <div><span class="eyebrow">SHRAX EXAMINATION CENTRE</span><h1 id="quizTitle" style="margin-top:10px">Quiz</h1></div>
+   <div class="timer" id="timer">00:00</div>
+  </div>
+  <div class="progress-track" style="margin-top:25px"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="question-box">
+   <span class="eyebrow" id="questionNumber">QUESTION 1</span>
+   <h3 id="questionText"></h3>
+   <div id="questionArea"></div>
+  </div>
+  <div class="quiz-top">
+   <button class="btn btn-outline" id="previousQuestion">← PREVIOUS</button>
+   <button class="btn" id="nextQuestion">NEXT →</button>
+  </div>
+  <button class="btn btn-red" id="exitQuiz" style="margin-top:20px">LEAVE QUIZ</button>
+ </div>
+</section>
+
+<!-- RESULTS -->
+<section id="page-results" class="page-section hidden">
+ <div class="page">
+  <div class="page-heading"><span class="eyebrow">YOUR PERFORMANCE</span><h1>QUIZ <span class="gold">RESULTS.</span></h1></div>
+  <div id="resultContent"></div>
+ </div>
+</section>
+
+<!-- REGISTER -->
+<section id="page-register" class="page-section hidden">
+ <div class="page">
+  <form class="form" id="registerForm">
+   <span class="eyebrow">BECOME A MEMBER</span>
+   <h1 style="font-size:34px;margin:13px 0">CREATE YOUR <span class="gold">ACCOUNT.</span></h1>
+   <p class="muted small">Start your SHRAX ACADEMY learning journey.</p>
+   <label>Full name</label><input class="field" name="name" required placeholder="Your full name">
+   <label>Email address</label><input class="field" name="email" type="email" required placeholder="you@example.com">
+   <label>Password</label><input class="field" name="password" type="password" minlength="8" required placeholder="At least 8 characters">
+   <p class="form-note">This demonstration stores account details in your browser. Do not enter a real or reused password.</p>
+   <button class="btn" type="submit">CREATE ACCOUNT ↗</button>
+   <p class="form-note" id="registerMessage"></p>
+   <p class="form-note">Already have an account? <a href="#" class="gold" data-page-link="login">Log in</a></p>
+  </form>
+ </div>
+</section>
+
+<!-- LOGIN -->
+<section id="page-login" class="page-section hidden">
+ <div class="page">
+  <form class="form" id="loginForm">
+   <span class="eyebrow">WELCOME BACK</span>
+   <h1 style="font-size:34px;margin:13px 0">LOG <span class="gold">IN.</span></h1>
+   <label>Email address</label><input class="field" name="email" type="email" required>
+   <label>Password</label><input class="field" name="password" type="password" required>
+   <button class="btn" type="submit">LOG IN ↗</button>
+   <p class="form-note" id="loginMessage"></p>
+   <p class="form-note">Demo accounts are only available in this browser.</p>
+  </form>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="page-dashboard" class="page-section hidden">
+ <div class="page">
+  <div class="page-heading"><span class="eyebrow">YOUR PERSONAL LEARNING SPACE</span><h1>WELCOME, <span class="gold" id="studentName">STUDENT</span>.</h1><p>Review your learning activity and recorded quiz results.</p></div>
+  <div id="dashboardContent"></div>
+ </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="page-leaderboard" class="page-section hidden">
+ <div class="page">
+  <div class="page-heading"><span class="eyebrow">CELEBRATING LEARNING</span><h1>THE <span class="gold">LEADERBOARD.</span></h1><p>Quiz results recorded in this browser demonstration.</p></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>RANK</th><th>STUDENT</th><th>QUIZ</th><th>SCORE</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div></div>
+ </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="page-certificates" class="page-section hidden">
+ <div class="page">
+  <div class="page-heading"><span class="eyebrow">YOUR ACHIEVEMENTS</span><h1>MY <span class="gold">CERTIFICATES.</span></h1><p>View qualifying demo achievements from your quiz attempts.</p></div>
+  <div id="certificateList"></div>
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section id="page-admin" class="page-section hidden">
+ <div class="page">
+  <div class="page-heading"><span class="eyebrow">PLATFORM MANAGEMENT</span><h1>ADMIN <span class="gold">WORKSPACE.</span></h1><p>Explore the quiz administration prototype.</p></div>
+  <div class="notice">This is a demonstration, not a secure administrator system. Real administrator permissions must be checked on a backend.</div>
+  <div class="panel">
+   <h2>Create a quiz draft</h2>
+   <form id="adminForm">
+    <label>Quiz title</label><input class="field" id="adminTitle" required>
+    <label>Category</label><select class="field" id="adminCategory"><option>Science</option><option>Mathematics</option><option>English</option><option>Coding</option><option>History</option><option>General Knowledge</option></select>
+    <label>Mode</label><select class="field" id="adminMode"><option>Practice</option><option>Formal examination</option></select>
+    <label>Duration in minutes</label><input class="field" id="adminDuration" type="number" min="1" max="180" value="15">
+    <button class="btn" type="submit" style="margin-top:20px">SAVE DRAFT</button>
+    <p class="form-note" id="adminMessage"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <a href="#" class="brand" data-page-link="home"><span class="brand-icon">S</span> SHRAX <b>ACADEMY</b></a>
+ <p>KNOWLEDGE IS POWER. KEEP LEARNING.</p>
+ <div class="footer-links">
+  <button data-page-link="home">Home</button>
+  <button data-page-link="quizzes">Quizzes</button>
+  <button data-page-link="lessons">Lessons</button>
+  <button data-page-link="dashboard">Dashboard</button>
+  <button data-page-link="certificates">Certificates</button>
+  <button data-page-link="admin">Admin demo</button>
+ </div>
+ <small>© <span id="year"></span> SHRAX ACADEMY. All rights reserved.</small>
+</footer>
+
+<script>
+"use strict";
+
+const $=s=>document.querySelector(s);
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function readStore(key){
+ try{
+  const value=JSON.parse(localStorage.getItem(key)||"[]");
+  return Array.isArray(value)?value:[];
+ }catch{return []}
+}
+function saveStore(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function getUser(){
+ try{return JSON.parse(localStorage.getItem("shraxUser")||"null")}catch{return null}
+}
+
+const categories=[
+ {name:"Science",icon:"⚛",description:"Explore nature, experiments, discoveries and the universe.",image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80"},
+ {name:"Mathematics",icon:"∑",description:"Build logical thinking and solve interesting mathematical problems.",image:"https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80"},
+ {name:"English",icon:"Aa",description:"Explore grammar, vocabulary, reading and communication.",image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80"},
+ {name:"Coding",icon:"</>",description:"Discover programming, technology and web development.",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"},
+ {name:"History",icon:"⌛",description:"Learn about historical events, civilisations and discoveries.",image:"https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=800&q=80"},
+ {name:"General Knowledge",icon:"✦",description:"Challenge yourself with questions from different fields.",image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80"}
+];
+
+const quizzes=[
+ {id:"science",title:"Science Essentials",category:"Science",mode:"Practice",duration:10,level:"Beginner"},
+ {id:"maths",title:"Mathematics Challenge",category:"Mathematics",mode:"Practice",duration:12,level:"Intermediate"},
+ {id:"english",title:"English Knowledge Test",category:"English",mode:"Practice",duration:10,level:"Beginner"},
+ {id:"coding",title:"Web Development Basics",category:"Coding",mode:"Practice",duration:15,level:"Intermediate"},
+ {id:"history",title:"World History Examination",category:"History",mode:"Exam",duration:20,level:"Intermediate"},
+ {id:"general",title:"General Knowledge Challenge",category:"General Knowledge",mode:"Exam",duration:15,level:"Beginner"}
+];
+
+const questionBank={
+ science:[
+  {type:"mcq",q:"Which planet is known as the Red Planet?",options:["Venus","Mars","Jupiter","Mercury"],answer:1,explanation:"Mars appears reddish because of iron-rich dust on its surface."},
+  {type:"tf",q:"Water is made up of hydrogen and oxygen.",answer:true,explanation:"A water molecule contains two hydrogen atoms and one oxygen atom."},
+  {type:"written",q:"Name the process by which green plants make their food."},
+  {type:"mcq",q:"Which gas do plants absorb during photosynthesis?",options:["Oxygen","Nitrogen","Carbon dioxide","Helium"],answer:2,explanation:"Plants absorb carbon dioxide during photosynthesis."},
+  {type:"tf",q:"The Sun is a star.",answer:true,explanation:"The Sun is the star at the centre of our solar system."}
+ ],
+ maths:[
+  {type:"mcq",q:"What is 12 × 8?",options:["86","96","108","88"],answer:1,explanation:"12 multiplied by 8 equals 96."},
+  {type:"tf",q:"A triangle has four sides.",answer:false,explanation:"A triangle has three sides."},
+  {type:"written",q:"What is the value of 15 squared?"},
+  {type:"mcq",q:"What is 25% of 200?",options:["25","40","50","75"],answer:2,explanation:"One quarter of 200 is 50."},
+  {type:"tf",q:"A prime number has exactly two positive factors.",answer:true,explanation:"A prime number has exactly two positive factors."}
+ ],
+ english:[
+  {type:"mcq",q:"Which word is a noun?",options:["Quickly","Beautiful","Happiness","Run"],answer:2,explanation:"Happiness is a noun."},
+  {type:"tf",q:"An adjective can describe a noun.",answer:true,explanation:"Adjectives describe or modify nouns."},
+  {type:"written",q:"Write the plural form of the word 'child'."},
+  {type:"mcq",q:"Choose the correctly spelled word.",options:["Neccessary","Necessary","Necesary","Necessery"],answer:1,explanation:"The correct spelling is necessary."},
+  {type:"tf",q:"A question normally ends with a question mark.",answer:true,explanation:"A question mark ends a direct question."}
+ ],
+ coding:[
+  {type:"mcq",q:"Which language structures web pages?",options:["HTML","Python","SQL","C"],answer:0,explanation:"HTML defines the structure of web pages."},
+  {type:"tf",q:"CSS is used to style web pages.",answer:true,explanation:"CSS controls the appearance and layout of web pages."},
+  {type:"written",q:"What does HTML stand for?"},
+  {type:"mcq",q:"Which symbol starts a JavaScript single-line comment?",options:["<!--","//","##","**"],answer:1,explanation:"Two forward slashes start a JavaScript single-line comment."},
+  {type:"tf",q:"JavaScript can respond to button clicks.",answer:true,explanation:"JavaScript can handle browser events such as clicks."}
+ ],
+ history:[
+  {type:"mcq",q:"Which ancient civilisation built the pyramids at Giza?",options:["Romans","Ancient Egyptians","Greeks","Mayans"],answer:1,explanation:"The pyramids at Giza were built in ancient Egypt."},
+  {type:"tf",q:"The printing press helped spread written information.",answer:true,explanation:"Printing made books easier to reproduce."},
+  {type:"written",q:"Name the ocean between Africa and the Americas."},
+  {type:"mcq",q:"Which city was the centre of the Roman Empire?",options:["Athens","Rome","Cairo","Paris"],answer:1,explanation:"Rome was the central city of the Roman Empire."},
+  {type:"tf",q:"The ancient Olympic Games began in Greece.",answer:true,explanation:"The ancient games originated in Olympia, Greece."}
+ ],
+ general:[
+  {type:"mcq",q:"What is the largest ocean on Earth?",options:["Atlantic","Indian","Pacific","Arctic"],answer:2,explanation:"The Pacific Ocean is the largest ocean."},
+  {type:"tf",q:"Africa is a continent.",answer:true,explanation:"Africa is one of Earth's seven continents."},
+  {type:"written",q:"What is the capital city of Nigeria?"},
+  {type:"mcq",q:"How many days are in a leap year?",options:["364","365","366","367"],answer:2,explanation:"A leap year has 366 days."},
+  {type:"tf",q:"A kilometre is longer than a metre.",answer:true,explanation:"One kilometre equals 1,000 metres."}
+ ]
+};
+
+let activeQuiz=null;
+let activeIndex=0;
+let answers=[];
+let seconds=0;
+let timer=null;
+
+function showPage(name){
+ if(name==="admin"&&!getUser()){
+  alert("Please log in first.");
+  name="login";
+ }
+ if(timer&&name!=="take-quiz"){
+  clearInterval(timer);timer=null;
+ }
+ document.querySelectorAll(".page-section").forEach(el=>el.classList.add("hidden"));
+ const target=$("#page-"+name);
+ if(target)target.classList.remove("hidden");
+ $("#navLinks").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(name==="home")renderHome();
+ if(name==="quizzes")renderQuizzes();
+ if(name==="dashboard")renderDashboard();
+ if(name==="leaderboard")renderLeaderboard();
+ if(name==="certificates")renderCertificates();
+}
+
+document.addEventListener("click",e=>{
+ const link=e.target.closest("[data-page-link]");
+ if(link){
+  e.preventDefault();
+  showPage(link.dataset.pageLink);
+ }
+});
+$("#menuToggle").addEventListener("click",()=>$("#navLinks").classList.toggle("open"));
+$("#year").textContent=new Date().getFullYear();
+
+function renderHome(){
+ $("#homeCategories").innerHTML=categories.map(c=>`
+  <article class="card">
+   <div class="card-image"><img loading="lazy" src="${c.image}" alt="${escapeHTML(c.name)}" onerror="this.style.display='none'"></div>
+   <div class="card-body">
+    <span class="card-icon">${c.icon}</span>
+    <h3>${escapeHTML(c.name)}</h3>
+    <p>${escapeHTML(c.description)}</p>
+    <button class="card-link" data-page-link="quizzes">EXPLORE SUBJECT ↗</button>
+   </div>
+  </article>
+ `).join("");
+}
+
+function renderQuizzes(){
+ const filter=$("#categoryFilter").value;
+ const list=quizzes.filter(q=>filter==="all"||q.category===filter);
+ $("#quizList").innerHTML=list.map(q=>`
+  <article class="quiz-card">
+   <span class="tag">${escapeHTML(q.category.toUpperCase())}</span>
+   <h3>${escapeHTML(q.title)}</h3>
+   <p>${q.mode==="Exam"?"Formal examination":"Practice quiz"} · ${q.level}</p>
+   <div class="quiz-meta"><span>◷ ${q.duration} minutes</span><span>▤ 5 questions</span></div>
+   <button class="btn" data-start="${q.id}">START ${q.mode==="Exam"?"EXAM":"QUIZ"} ↗</button>
+  </article>
+ `).join("")||"<div class='empty'>No quizzes found.</div>";
+}
+$("#categoryFilter").addEventListener("change",renderQuizzes);
+
+document.addEventListener("click",e=>{
+ const start=e.target.closest("[data-start]");
+ if(start)beginQuiz(start.dataset.start);
+});
+
+function beginQuiz(id){
+ const quiz=quizzes.find(q=>q.id===id);
+ if(!quiz)return;
+ activeQuiz={...quiz,questions:questionBank[id]};
+ activeIndex=0;
+ answers=Array(5).fill(null);
+ seconds=quiz.duration*60;
+ showPage("take-quiz");
+ $("#quizTitle").textContent=quiz.title;
+ $("#timer").classList.remove("warning");
+ renderQuestion();
+ updateTimer();
+ timer=setInterval(()=>{
+  seconds--;
+  updateTimer();
+  if(seconds<=60)$("#timer").classList.add("warning");
+  if(seconds<=0)finishQuiz();
+ },1000);
+}
+
+function updateTimer(){
+ $("#timer").textContent=
+  `${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
+}
+
+function renderQuestion(){
+ const q=activeQuiz.questions[activeIndex];
+ $("#questionNumber").textContent=`QUESTION ${activeIndex+1} OF ${activeQuiz.questions.length}`;
+ $("#questionText").textContent=q.q;
+ $("#progressFill").style.width=((activeIndex+1)/activeQuiz.questions.length*100)+"%";
+ const area=$("#questionArea");
+ area.innerHTML="";
+
+ if(q.type==="mcq"){
+  q.options.forEach((option,i)=>{
+   const label=document.createElement("label");
+   label.className="option";
+   label.innerHTML=`<input type="radio" name="answer" ${answers[activeIndex]===i?"checked":""}><span>${escapeHTML(option)}</span>`;
+   label.querySelector("input").addEventListener("change",()=>answers[activeIndex]=i);
+   area.append(label);
+  });
+ }else if(q.type==="tf"){
+  [true,false].forEach(value=>{
+   const label=document.createElement("label");
+   label.className="option";
+   label.innerHTML=`<input type="radio" name="answer" ${answers[activeIndex]===value?"checked":""}><span>${value?"True":"False"}</span>`;
+   label.querySelector("input").addEventListener("change",()=>answers[activeIndex]=value);
+   area.append(label);
+  });
+ }else{
+  const textarea=document.createElement("textarea");
+  textarea.className="field";
+  textarea.placeholder="Write your answer here...";
+  textarea.value=answers[activeIndex]||"";
+  textarea.addEventListener("input",()=>answers[activeIndex]=textarea.value);
+  area.append(textarea);
+  const note=document.createElement("p");
+  note.className="form-note";
+  note.textContent="Written answers are saved with this attempt but are not included in the automatic score.";
+  area.append(note);
+ }
+ $("#previousQuestion").disabled=activeIndex===0;
+ $("#nextQuestion").textContent=activeIndex===4?"SUBMIT QUIZ":"NEXT QUESTION →";
+}
+
+$("#previousQuestion").addEventListener("click",()=>{
+ if(activeIndex>0){activeIndex--;renderQuestion()}
+});
+$("#nextQuestion").addEventListener("click",()=>{
+ if(activeIndex<4){activeIndex++;renderQuestion()}
+ else if(confirm("Are you ready to submit your quiz?"))finishQuiz();
+});
+$("#exitQuiz").addEventListener("click",()=>{
+ if(confirm("Leave this quiz? Your answers will not be saved.")){
+  clearInterval(timer);timer=null;activeQuiz=null;showPage("quizzes");
+ }
+});
+
+function finishQuiz(){
+ if(!activeQuiz)return;
+ if(timer){clearInterval(timer);timer=null}
+
+ let correct=0;
+ let objectiveTotal=0;
+ let writtenCount=0;
+
+ activeQuiz.questions.forEach((q,i)=>{
+  if(q.type==="written"){
+   writtenCount++;
+   return;
+  }
+  objectiveTotal++;
+  if(answers[i]===q.answer)correct++;
+ });
+
+ // Written questions are not automatically marked as pending.
+ // The score is calculated only from objective questions.
+ const score=objectiveTotal?Math.round(correct/objectiveTotal*100):0;
+
+ const result={
+  id:Date.now(),
+  title:activeQuiz.title,
+  category:activeQuiz.category,
+  correct,
+  total:objectiveTotal,
+  writtenCount,
+  score,
+  date:new Date().toISOString()
+ };
+
+ const results=readStore("shraxResults");
+ results.push(result);
+ saveStore("shraxResults",results);
+ activeQuiz=null;
+ renderResults(result);
+ showPage("results");
+ renderResults(result);
+}
+
+function renderResults(result){
+ result=result||readStore("shraxResults").at(-1);
+ if(!result){
+  $("#resultContent").innerHTML="<div class='empty'>No results available.</div>";
+  return;
+ }
+ $("#resultContent").innerHTML=`
+  <div class="panel" style="text-align:center;padding:40px 20px">
+   <span class="eyebrow">CHALLENGE COMPLETED</span>
+   <div class="result-score">${result.score}%</div>
+   <h2>${escapeHTML(result.title)}</h2>
+   <p class="muted" style="margin-top:12px">You got ${result.correct} out of ${result.total} automatically marked questions correct.</p>
+   <div class="notice">${result.writtenCount} written question(s) were excluded from the automatic score. They do not create a pending-review warning.</div>
+   <button class="btn" data-page-link="quizzes">TRY ANOTHER QUIZ ↗</button>
+   <button class="btn btn-outline" data-page-link="dashboard">MY DASHBOARD</button>
+  </div>`;
+}
+
+$("#registerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data=new FormData(e.currentTarget);
+ const name=String(data.get("name")).trim();
+ const email=String(data.get("email")).trim().toLowerCase();
+ const password=String(data.get("password"));
+ const users=readStore("shraxUsers");
+ if(users.some(u=>u.email===email)){
+  $("#registerMessage").textContent="This email already has a demo account in this browser.";
+  return;
+ }
+ users.push({name,email,password});
+ saveStore("shraxUsers",users);
+ localStorage.setItem("shraxUser",JSON.stringify({name,email}));
+ showPage("dashboard");
+});
+
+$("#loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data=new FormData(e.currentTarget);
+ const email=String(data.get("email")).trim().toLowerCase();
+ const password=String(data.get("password"));
+ const user=readStore("shraxUsers").find(u=>u.email===email&&u.password===password);
+ if(!user){
+  $("#loginMessage").textContent="Login details do not match a demo account in this browser.";
+  return;
+ }
+ localStorage.setItem("shraxUser",JSON.stringify({name:user.name,email:user.email}));
+ showPage("dashboard");
+});
+
+function renderDashboard(){
+ const user=getUser();
+ if(!user){
+  $("#dashboardContent").innerHTML=`<div class="panel"><h2>Welcome to SHRAX ACADEMY</h2><p class="muted">Log in or register to start.</p><br><button class="btn" data-page-link="register">CREATE ACCOUNT</button></div>`;
+  return;
+ }
+ $("#studentName").textContent=user.name.toUpperCase();
+ const results=readStore("shraxResults");
+ const average=results.length?Math.round(results.reduce((sum,r)=>sum+r.score,0)/results.length):0;
+ $("#dashboardContent").innerHTML=`
+  <div class="grid-3">
+   <div class="panel"><span class="small muted">QUIZZES COMPLETED</span><h2 class="gold">${results.length}</h2></div>
+   <div class="panel"><span class="small muted">AVERAGE SCORE</span><h2 class="gold">${average}%</h2></div>
+   <div class="panel"><span class="small muted">WRITTEN QUESTIONS</span><h2 class="gold">${results.reduce((sum,r)=>sum+(r.writtenCount||0),0)}</h2></div>
+  </div>
+  <div class="panel">
+   <h2>Recent quiz activity</h2>
+   ${results.length?`<div class="table-wrap"><table><thead><tr><th>QUIZ</th><th>SCORE</th><th>DATE</th></tr></thead><tbody>${results.slice().reverse().map(r=>`<tr><td>${escapeHTML(r.title)}</td><td>${r.score}%</td><td>${new Date(r.date).toLocaleDateString()}</td></tr>`).join("")}</tbody></table></div>`:"<p class='muted'>You have not completed a quiz yet.</p>"}
+  </div>
+  <button class="btn" data-page-link="quizzes">EXPLORE QUIZZES ↗</button>
+  <button class="btn btn-outline" id="logoutButton">LOG OUT</button>
+ `;
+ $("#logoutButton").addEventListener("click",()=>{
+  localStorage.removeItem("shraxUser");
+  showPage("home");
+ });
+}
+
+function renderLeaderboard(){
+ const results=readStore("shraxResults").sort((a,b)=>b.score-a.score);
+ const name=getUser()?.name||"Demo student";
+ $("#leaderboardBody").innerHTML=results.length?results.map((r,i)=>`
+  <tr><td>#${i+1}</td><td>${escapeHTML(name)}</td><td>${escapeHTML(r.title)}</td><td>${r.score}%</td></tr>
+ `).join(""):"<tr><td colspan='4'>No quiz attempts recorded yet.</td></tr>";
+}
+
+function renderCertificates(){
+ const results=readStore("shraxResults").filter(r=>r.score>=80);
+ $("#certificateList").innerHTML=results.length?results.map(r=>`
+  <div class="panel">
+   <span class="badge">DEMO ACHIEVEMENT</span>
+   <h2 class="gold" style="margin-top:15px">${escapeHTML(r.title)}</h2>
+   <p class="muted">Score: ${r.score}% · ${new Date(r.date).toLocaleDateString()}</p>
+  </div>
+ `).join(""):"<div class='empty'>Complete a quiz with a score of at least 80% to see a demo achievement here. Official certificates are not issued by this prototype.</div>";
+}
+
+$("#adminForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ $("#adminMessage").textContent="Draft details received. Publishing and saving quizzes requires a secure backend.";
+});
+
+renderHome();
+showPage("home");
+</script>
+</body>
+</html>
